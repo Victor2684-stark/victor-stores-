@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Signup</title><link rel="stylesheet" href="/styles.css"></head>
+<body class="signup-bg">
+<nav class="nav"><a href="/">Home</a><a href="/shop.html">Shop</a></nav>
+<main class="container">
+  <div class="signup-wrap">
+    <div class="signup-card">
+      <div class="signup-left">
+        <h2>Welcome to Victor Stores</h2>
+        <p>Join our community of buyers and sellers. Upload live product photos, manage your listings, and get orders instantly sent to Victor.</p>
+        <div class="social-note">
+          <span class="accent-pill">Fast Signup</span>
+          <span style="color:rgba(4, 105, 13, 0.85)">Verify via Email or SMS</span>
+        </div>
+      </div>
+      <div class="signup-right">
+        <h3>Create your account</h3>
+        <form id="f">
+          <input name="name" placeholder="Full name" required />
+          <input name="email" placeholder="Email" type="email" required />
+          <input name="phone" placeholder="Phone (optional)" />
+          <input name="password" type="password" placeholder="Password" required />
+          <select name="role"><option value="buyer">Buyer</option><option value="seller">Seller</option></select>
+          <div style="display:flex;gap:.6rem;margin-top:.6rem">
+            <button class="primary">Signup</button>
+            <a href="/login.html" style="align-self:center;color:var(--blue-700);font-weight:700">Have an account?</a>
+          </div>
+        </form>
+
+        <div id="verify" style="display:none;margin-top:1rem">
+          <h4>Enter verification code</h4>
+          <input id="code" placeholder="123456" />
+          <div style="margin-top:.6rem">
+            <button id="vbtn" class="primary">Verify</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('f').addEventListener('submit', async e=>{
+      e.preventDefault(); const fd = new FormData(e.target);
+      const body = { name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), password: fd.get('password'), role: fd.get('role') };
+      const res = await fetch('/api/auth/signup', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
+      const data = await res.json(); if (res.ok) { alert('Signup created. Check email/SMS for code.'); document.getElementById('verify').style.display='block'; } else alert(data.message||'Error');
+    });
+    document.getElementById('vbtn').addEventListener('click', async ()=>{
+      const email = document.querySelector('input[name=email]').value; const code = document.getElementById('code').value;
+      const res = await fetch('/api/auth/verify', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ email, code }) });
+      const d = await res.json(); if (res.ok) { alert('Verified, please login.'); location='/login.html'; } else alert(d.message||'Error');
+    });
+  </script>
+</main>
+</body>
+</html>

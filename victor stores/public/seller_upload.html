@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Seller Upload</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<nav class="nav"><a href="/">Home</a><a href="/shop.html">Shop</a></nav>
+<main class="container">
+  <h2>Upload Product</h2>
+  <form id="f" enctype="multipart/form-data">
+    <input name="title" placeholder="Title" />
+    <textarea name="description" placeholder="Description"></textarea>
+    <input name="price" placeholder="Price" />
+    <input name="category" placeholder="Category" />
+    <input type="file" name="images" multiple />
+    <button>Upload</button>
+  </form>
+  <script>
+    document.getElementById('f').addEventListener('submit', async e=>{
+      e.preventDefault(); const token = localStorage.getItem('token'); if (!token) return alert('Login as seller');
+      const fd = new FormData(e.target);
+      const res = await fetch('/api/products', { method:'POST', headers:{'authorization':'Bearer '+token}, body:fd });
+      const data = await res.json(); if (res.ok) alert('Uploaded'); else alert(data.message||'Error');
+    });
+  </script>
+</main>
+</body>
+</html>

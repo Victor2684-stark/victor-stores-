@@ -1,0 +1,46 @@
+:root{
+	--blue-900: #0f1724;
+	--blue-700: #1e3a8a;
+	--blue-500: #2563eb;
+	--pink-400: #fb7185;
+	--muted: #8693a6;
+	--card-bg: rgba(255,255,255,0.95);
+}
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial}
+body{margin:0;color:#0b1220;background:linear-gradient(180deg,var(--blue-700) 0%, #7cc0ff20 100%);min-height:100vh}
+.nav{display:flex;gap:1rem;padding:1rem;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));backdrop-filter:blur(4px);border-bottom:1px solid rgba(255,255,255,0.04)}
+.nav a{color:#e6f0ff;text-decoration:none;font-weight:600}
+.hero{padding:3rem;text-align:center;background:linear-gradient(90deg,rgba(8,47,120,0.2),rgba(255,255,255,0));color:#eaf4ff}
+.hero h1{margin:0 0 .5rem}
+.btn{display:inline-block;padding:.6rem 1rem;background:linear-gradient(90deg,var(--blue-500),var(--blue-700));color:#fff;border-radius:8px;text-decoration:none;box-shadow:0 6px 20px rgba(37,99,235,0.18)}
+.container{max-width:1000px;margin:1.5rem auto;padding:0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.card{display:block;border-radius:12px;padding:.5rem;text-decoration:none;color:inherit;background:var(--card-bg);box-shadow:0 6px 18px rgba(2,6,23,0.25)}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+form{max-width:420px;margin:1rem 0}
+input,textarea,select{width:100%;padding:.8rem;margin:.6rem 0;border:1px solid rgba(15,23,42,0.08);border-radius:10px;background:transparent;color:#071020}
+input::placeholder, textarea::placeholder{color:var(--muted)}
+.primary{background:linear-gradient(90deg,var(--blue-500),var(--blue-700));color:white;border:none;padding:.8rem 1rem;border-radius:10px;font-weight:700}
+@media(max-width:600px){.hero{padding:2rem}}
+
+/* Signup specific styles */
+.signup-wrap{display:flex;gap:2rem;align-items:stretch;justify-content:center;margin:2rem auto;max-width:900px;padding:1rem}
+.signup-card{display:flex;flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.35)}
+.signup-left{flex:1;padding:2rem;background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#eaf6ff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.signup-left h2{margin:0 0 .5rem}
+.signup-left p{opacity:.95}
+.signup-right{flex:1;padding:2rem;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9))}
+.signup-right form{background:transparent}
+.social-note{display:flex;gap:.6rem;align-items:center;margin-top:1rem}
+.accent-pill{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:linear-gradient(90deg,var(--pink-400),var(--blue-500));color:white;font-weight:700}
+@media(max-width:880px){.signup-wrap{padding:.5rem}.signup-card{flex-direction:column}.signup-left{align-items:center;text-align:center}}
+
+/* Page-level signup background */
+body.signup-bg{
+	background: linear-gradient(135deg, var(--blue-700) 0%, var(--pink-400) 100%);
+}
+.signup-bg .signup-card{
+	background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+	border: 1px solid rgba(255,255,255,0.08);
+}
+

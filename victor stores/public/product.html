@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product - Victor Stores</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="nav"><a href="/">Home</a><a href="/shop.html">Shop</a></nav>
+  <main class="container">
+    <div id="product"></div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    if (!id) document.getElementById('product').innerText = 'No product id';
+    async function load(){
+      const res = await fetch('/api/products/'+id);
+      const p = await res.json();
+      document.getElementById('product').innerHTML = `
+        <h2>${p.title}</h2>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <img src='${p.images && p.images[0] ? p.images[0] : "/placeholder.png"}' style="width:320px;height:320px;object-fit:cover;border-radius:8px" />
+          <div>
+            <p>${p.description || ''}</p>
+            <p><strong>Price: ₦${p.price}</strong></p>
+            <button id="buy">Place Order</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('buy').addEventListener('click', async ()=>{
+        const token = localStorage.getItem('token');
+        if (!token) return alert('Please login');
+        const res = await fetch('/api/orders', { method:'POST', headers:{'content-type':'application/json','authorization':'Bearer '+token}, body:JSON.stringify({ items:[{ product: id, quantity: 1 }], shippingAddress: '' }) });
+        const data = await res.json();
+        if (res.ok) alert('Order placed'); else alert(data.message || 'Error');
+      });
+    }
+    load();
+  </script>
+</body>
+</html>
